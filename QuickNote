@@ -1,0 +1,30 @@
+# QuickNote - A simple note taking script
+
+import os
+
+NOTES_FILE = "notes.txt"
+
+def add_note():
+    note = input("Enter your note: ")
+    with open(NOTES_FILE, "a") as f:
+        f.write(note + "\n")
+    print("Note added successfully!")
+
+def view_notes():
+    if not os.path.exists(NOTES_FILE):
+        print("No notes yet!")
+        return
+    print("\nYour Notes:")
+    with open(NOTES_FILE, "r") as f:
+        for idx, line in enumerate(f, start=1):
+            print(f"{idx}. {line.strip()}")
+    print()
+
+def main():
+    while True:
+        print("\nQuickNote Menu:")
+        print("1. Add Note")
+        print("2. View Notes")
+        print("3. Exit")
+        choice = input("Choose an option: ")
+        if choice == "1":
